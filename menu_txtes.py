@@ -23,19 +23,16 @@ def menu() -> None:
 
 
 
-[C] Propriétés et analyse                         [D] Algèbre linéaire avancée
-    [11]. Déterminant                                 [17]. Valeurs propres
-    [12]. Vérifier inversible                         [18]. Vecteurs propres
-    [13]. Vérifier symétrique Trace                   [19]. Noyau Ker(A)
-    [14]. Vérifier diagonaleInverse                   [20]. Image Im(A)
-    [15]. Trace                                       [21]. Décomposition LU
-    [16]. Inverse                                     [22]. SVD
+[C] Propriétés et analyse                         [D] Outils
+    [11]. Déterminant                                 [17]. historique
+    [12]. Vérifier inversible                         [18]. Infos
+    [13]. Vérifier symétrique Trace                   [19]. Home                                                            
+    [14]. Vérifier diagonaleInverse                   
+    [15]. Trace                                       
+    [16]. Inverse                                     
 
 
-[E] Outils
-    [23]. historique             [24]. Infos           [25]. Home
-
-                                 [0]. Quitter
+                                    [0]. Quitter
                                                                                            
 """)
 
@@ -914,5 +911,105 @@ det(A) = (1 × 4) − (2 × 3)
         = 4 − 6
         = −2
 
+==========================================================
+""")
+
+
+# Affiche l'aide relative à la méthode de Gauss-Jordan.
+def Gauss_Jordan_info():
+    print("""
+==========================================================
+        INFORMATIONS SUR LA MÉTHODE DE GAUSS-JORDAN
+==========================================================
+
+La méthode de Gauss-Jordan prolonge la réduction de Gauss :
+elle transforme une matrice en sa forme échelonnée réduite,
+où chaque pivot vaut exactement 1 et où tous les autres
+éléments de sa colonne (au-dessus ET en dessous) sont nuls.
+
+Opérations autorisées :
+
+1. Échanger deux lignes.
+2. Multiplier une ligne par un scalaire non nul (pour
+   normaliser le pivot à 1).
+3. Ajouter à une ligne un multiple d'une autre ligne.
+
+Cette méthode est utilisée pour :
+• Résoudre directement un système d'équations linéaires
+  (sans remontée / substitution).
+• Calculer l'inverse d'une matrice.
+• Déterminer le rang d'une matrice.
+
+Exemple :
+
+Matrice initiale :
+
+⎡1  2  1⎤
+⎢2  4  3⎥
+⎣3  6  5⎦
+
+Après Gauss-Jordan (forme échelonnée réduite) :
+
+⎡1  2  0⎤
+⎢0  0  1⎥
+⎣0  0  0⎦
+
+Contrairement à la réduction de Gauss simple, qui ne fait
+que des zéros sous les pivots, Gauss-Jordan fait des zéros
+au-dessus ET en dessous, et normalise chaque pivot à 1.
+==========================================================
+""")
+
+
+# Affiche l'aide relative à la résolution d'un système linéaire.
+def resolution_systeme_info():
+    print("""
+==========================================================
+     INFORMATIONS SUR LA RÉSOLUTION D'UN SYSTÈME LINÉAIRE
+==========================================================
+
+Un système linéaire de n équations à n inconnues peut
+s'écrire sous forme matricielle :
+
+            A x = b
+
+où :
+• A est la matrice des coefficients (n × n),
+• x est le vecteur des inconnues,
+• b est le vecteur des constantes.
+
+Méthode :
+
+On construit la matrice augmentée [A | b], puis on lui
+applique la méthode de Gauss-Jordan afin d'obtenir une
+forme échelonnée réduite. La dernière colonne contient
+alors directement la solution du système.
+
+Interprétation, en comparant rg(A) et rg([A|b]) :
+
+• Si rg(A) = rg([A|b]) = n :
+  → Le système admet une solution unique.
+
+• Si rg(A) = rg([A|b]) < n :
+  → Le système admet une infinité de solutions.
+
+• Si rg(A) < rg([A|b]) :
+  → Le système n'admet aucune solution
+    (système incompatible).
+
+Exemple :
+
+    x + 2y = 5
+    3x + 4y = 6
+
+⎡1  2 | 5⎤
+⎣3  4 | 6⎦
+
+Après Gauss-Jordan :
+
+⎡1  0 | -7 ⎤
+⎣0  1 |  6 ⎦
+
+Solution : x = -7, y = 6
 ==========================================================
 """)

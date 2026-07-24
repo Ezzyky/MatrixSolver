@@ -279,6 +279,95 @@ while True:
             ("Matrice initiale", matrice_initiale),
             ("reduction de gauss resulta finale", matrice),
         )
+    # option 8 = Méthode de Gauss-Jordan
+    elif option == 8:
+        try:
+            matrice = demander_matrice()
+        except ValueError:
+            continue
+        # Conserve la matrice de départ pour l'affichage et la sauvegarde.
+        matrice_initiale = deepcopy(matrice)
+        titre("Méthode de Gauss-Jordan")
+        print("--> Matrice initiale :")
+        affichage(matrice)
+        # Une matrice nulle ne fournit aucun pivot exploitable pour l'élimination.
+        if all(all(x == 0 for x in lignes) for lignes in matrice):
+            titre("Note!")
+            print("-----> La matrice est une matrice nulle!")
+            clear_avec_msg()
+            continue
+
+        Gauss_Jordan(matrice, 0)
+
+        historique_list.append("Méthode de Gauss-Jordan")
+        print("--> Résultat final (forme échelonnée réduite) :")
+        affichage(matrice)
+        sous_menu()
+        options(
+            historique_list,
+            Gauss_Jordan_info,
+            "Méthode de Gauss-Jordan",
+            ("Matrice initiale", matrice_initiale),
+            ("Résultat final (forme échelonnée réduite)", matrice),
+        )
+
+    # option 9 = Résolution système linéaire
+    elif option == 9:
+        try:
+            matrice = demander_matrice("A")
+        except ValueError:
+            continue
+        lignes_A = len(matrice)
+        os.system("cls" if os.name == "nt" else "clear")
+        titre("Résolution système linéaire")
+        print(f"--> Veuillez saisir le vecteur des constantes b ({lignes_A} valeurs) :\n")
+        b = []
+        for i in range(lignes_A):
+            valeur = float(input(f"Élément b{i+1} : "))
+            b.append([valeur])
+        os.system("cls" if os.name == "nt" else "clear")
+
+        # Conserve les données de départ pour l'affichage et la sauvegarde.
+        matrice_initiale = deepcopy(matrice)
+        b_initiale = deepcopy(b)
+
+        titre("Résolution système linéaire")
+        print("--> Matrice des coefficients A :")
+        affichage(matrice)
+        print("--> Vecteur des constantes b :")
+        affichage(b)
+        print("--> Résolution par la méthode de Gauss-Jordan sur [A|b] :")
+        try:
+            solution, augmentee = resolution_systeme(matrice, b, 0)
+        except SystemeIncompatible as e:
+            titre("Note!")
+            print(e)
+            clear_avec_msg()
+            continue
+        except SystemeIndetermine as e:
+            titre("Note!")
+            print(e)
+            clear_avec_msg()
+            continue
+
+        historique_list.append("Résolution système linéaire")
+        print("--> Matrice augmentée réduite [A|b] :")
+        affichage(augmentee)
+        print("--> Solution du système :")
+        print()
+        for i, valeur in enumerate(solution):
+            print(f"x{i+1} = {valeur[0]:.3f}")
+        sous_menu()
+        options(
+            historique_list,
+            resolution_systeme_info,
+            "Résolution système linéaire",
+            ("Matrice des coefficients A", matrice_initiale),
+            ("Vecteur des constantes b", b_initiale),
+            ("Matrice augmentée réduite [A|b]", augmentee),
+            ("Solution du système", solution),
+        )
+
     # option 10 : rang
     elif option == 10:
         try:
@@ -612,20 +701,20 @@ while True:
             ("Résultat du calcul de l'inverse", inverse(matrice)),
         )
 
-    # option 23 : historique
-    elif option == 23:
+    # option 17 : historique
+    elif option == 17:
         titre("Historique")
         historique(historique_list)
         clear_avec_msg()
 
     # infos
-    elif option == 24:
+    elif option == 18:
         titre("INFOS")
         infos()
         clear_avec_msg()
     # home
     # Réaffiche l'accueil sans quitter la boucle principale.
-    elif option == 25:
+    elif option == 19:
         home()
         clear_avec_msg('Appuyez sur "Entre" bouton pour contune...')
         continue
