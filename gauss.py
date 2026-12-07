@@ -35,8 +35,10 @@ def Reduction_de_Gauss(matrice: list[int], flag: int = 0) -> list[int]:
                             affichage(matrice)
                         trouve = True
                         break
-                    if not trouve:
-                        continue
+                # Cette colonne n'a pas de pivot sous la ligne courante :
+                # essayer la suivante sans passer à la ligne suivante.
+                if not trouve:
+                    continue
             # Annule les coefficients situés sous le pivot retenu.
             Operations_gauss_affichage(matrice, ligne_courante, colonne, flag)
             ligne_courante += 1
@@ -45,7 +47,7 @@ def Reduction_de_Gauss(matrice: list[int], flag: int = 0) -> list[int]:
                     affichage(matrice)
                     print()
     # Signale explicitement le cas où aucune élimination n'est possible.
-    if lignes == 1:
+    if lignes == 1 and flag == 0:
         raise seule_ligne(
             "----> La matrice contient une seule ligne. Aucune élimination n'est nécessaire."
         )
@@ -143,14 +145,4 @@ def resolution_systeme(
 
 def rang(matrice: list[list[float]]) -> int:
     Reduction_de_Gauss(matrice, 1)
-    lignes = len(matrice)
-    colonnes = len(matrice[0])
-    rg = 0
-    for i in range(lignes):
-        s = 0
-        for j in range(colonnes):
-            if matrice[i][j] != 0:
-                s += 1
-        if s != colonnes:
-            rg += 1
-    return rg
+    return sum(any(coefficient != 0 for coefficient in ligne) for ligne in matrice)
