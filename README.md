@@ -7,12 +7,13 @@
 
   A menu-driven Python terminal application for matrix calculations, Gaussian elimination, Gauss-Jordan reduction and solving linear systems — with intermediate steps and built-in explanations.
 
-  ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-  ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-  ![Interface](https://img.shields.io/badge/interface-CLI-555555)
-  ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue)
-  ![License](https://img.shields.io/badge/license-MIT-green)
-  ![Status](https://img.shields.io/badge/status-in%20development-orange)
+  [![Python 3](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+  [![Pure Python](https://img.shields.io/badge/Dependencies-Zero-238636?style=for-the-badge)](#quick-start)
+  [![Terminal application](https://img.shields.io/badge/Interface-CLI-475569?style=for-the-badge&logo=gnubash&logoColor=white)](#main-menu)
+
+  [![Windows and Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-2563EB?style=for-the-badge)](#download)
+  [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ezzyky/MatrixSolver/releases)
+  [![MIT License](https://img.shields.io/badge/License-MIT-238636?style=for-the-badge)](LICENSE)
 
   [Download](#download) · [Features](#features) · [Quick start](#quick-start) · [Example](#worked-example) · [Roadmap](#roadmap)
 
